@@ -16,12 +16,12 @@
     :root {
       --bg: #FAF8F5;
       --bg-card: #FFFFFF;
-      --bg-nav: rgba(250, 248, 245, 0.92);
+      --bg-nav: rgba(250, 248, 245, 0.88);
       --text-primary: #1A1412;
       --text-secondary: #6B5E57;
       --text-muted: #A89B94;
       --accent: #8B2252;
-      --accent-light: rgba(139, 34, 82, 0.08);
+      --accent-light: rgba(139, 34, 82, 0.06);
       --border: #E8E2DD;
       --border-light: #F0EBE7;
       --gold: #C4A265;
@@ -30,12 +30,15 @@
       --shadow: 0 1px 3px rgba(26, 20, 18, 0.04), 0 4px 12px rgba(26, 20, 18, 0.06);
       --font-display: 'Playfair Display', Georgia, serif;
       --font-body: 'DM Sans', system-ui, sans-serif;
+
+      /* Fruit colors for section accents */
+      --fruit-lemon: #F5E6A3;
+      --fruit-mango: #F5C87A;
+      --fruit-peach: #F5A0A0;
+      --fruit-orange: #F5B87A;
     }
 
-    html {
-      scroll-behavior: smooth;
-      -webkit-text-size-adjust: 100%;
-    }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 
     body {
       font-family: var(--font-body);
@@ -46,40 +49,66 @@
       overflow-x: hidden;
     }
 
-    /* ── Header ─ */
+    /* ── Loading Shimmer ── */
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes slideRight {
+      from { opacity: 0; transform: translateX(-12px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* ── Header ── */
     .header {
       position: relative;
-      padding: 48px 24px 32px;
+      padding: 56px 24px 40px;
       text-align: center;
       background: linear-gradient(180deg, #F5F0EB 0%, var(--bg) 100%);
+      overflow: hidden;
+    }
+
+    .header::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 1px;
+      background: var(--gold);
     }
 
     .header-logo {
       font-family: var(--font-display);
-      font-size: 28px;
+      font-size: clamp(26px, 8vw, 34px);
       font-weight: 700;
       color: var(--text-primary);
       letter-spacing: -0.02em;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
+      animation: fadeUp 0.7s ease both;
     }
 
-    .header-logo span {
-      color: var(--accent);
-    }
+    .header-logo span { color: var(--accent); }
 
     .header-sub {
-      font-size: 13px;
+      font-size: 12px;
       color: var(--text-muted);
-      font-weight: 400;
-      letter-spacing: 0.04em;
+      font-weight: 500;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-    }
-
-    .header-divider {
-      width: 40px;
-      height: 1px;
-      background: var(--gold);
-      margin: 16px auto 0;
+      animation: fadeUp 0.7s ease 0.15s both;
     }
 
     /* ── Category Nav ── */
@@ -88,21 +117,21 @@
       top: 0;
       z-index: 100;
       background: var(--bg-nav);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border-light);
       padding: 0 16px;
       overflow-x: auto;
       scrollbar-width: none;
-      -ms-overflow-style: none;
     }
     .cat-nav::-webkit-scrollbar { display: none; }
 
     .cat-nav-inner {
       display: flex;
-      gap: 4px;
-      padding: 10px 0;
+      gap: 6px;
+      padding: 12px 0;
       min-width: max-content;
+      position: relative;
     }
 
     .cat-btn {
@@ -111,43 +140,66 @@
       font-weight: 500;
       color: var(--text-secondary);
       background: transparent;
-      border: none;
-      padding: 8px 16px;
+      border: 1.5px solid transparent;
+      padding: 8px 18px;
       border-radius: 999px;
       cursor: pointer;
       white-space: nowrap;
-      transition: all 0.2s ease;
-      -webkit-tap-highlight-color: transparent;
+      transition: all 0.25s ease;
+      position: relative;
     }
 
     .cat-btn.active {
       background: var(--accent);
       color: #fff;
+      border-color: var(--accent);
     }
 
     .cat-btn:not(.active):hover {
       background: var(--accent-light);
       color: var(--accent);
+      border-color: rgba(139, 34, 82, 0.15);
     }
 
-    /* ── Menu Sections ── */
+    /* ── Menu ── */
     .menu {
-      padding: 8px 16px 120px;
+      padding: 4px 16px 100px;
       max-width: 600px;
       margin: 0 auto;
     }
 
     .menu-section {
-      padding-top: 24px;
-      scroll-margin-top: 64px;
+      padding: 28px 0 8px;
+      scroll-margin-top: 68px;
+      position: relative;
     }
+
+    /* Fruit-colored left accent bar per section */
+    .menu-section::before {
+      content: '';
+      position: absolute;
+      left: -16px;
+      top: 28px;
+      bottom: 8px;
+      width: 3px;
+      border-radius: 2px;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .menu-section.visible::before { opacity: 1; }
+
+    #meyve-pastalari::before { background: linear-gradient(180deg, var(--fruit-lemon), var(--fruit-mango)); }
+    #diger-tatlilar::before { background: linear-gradient(180deg, var(--gold), var(--accent)); }
+    #kruvasan::before { background: linear-gradient(180deg, #D4A574, #C4956A); }
+    #kahveler::before { background: linear-gradient(180deg, #8B6914, #6B4F12); }
 
     .section-header {
       display: flex;
       align-items: baseline;
       gap: 12px;
-      margin-bottom: 16px;
-      padding-bottom: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
       border-bottom: 1px solid var(--border);
     }
 
@@ -170,19 +222,22 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      padding: 16px 0;
+      padding: 18px 0;
       border-bottom: 1px solid var(--border-light);
       gap: 16px;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
     }
 
-    .menu-item:last-child {
-      border-bottom: none;
+    .menu-item.visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
-    .item-info {
-      flex: 1;
-      min-width: 0;
-    }
+    .menu-item:last-child { border-bottom: none; }
+
+    .item-info { flex: 1; min-width: 0; }
 
     .item-name {
       font-size: 15px;
@@ -207,23 +262,22 @@
       padding-top: 2px;
     }
 
-    /* ── Featured Badge ── */
     .item-badge {
       display: inline-block;
       font-size: 10px;
       font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       color: var(--gold);
       background: rgba(196, 162, 101, 0.1);
-      padding: 2px 8px;
+      padding: 3px 10px;
       border-radius: 4px;
       margin-bottom: 6px;
     }
 
-    /* ── Info Card ── */
+    /* ─ Info Card ── */
     .info-card {
-      margin: 32px 16px 0;
+      margin: 24px 16px 0;
       max-width: 568px;
       margin-left: auto;
       margin-right: auto;
@@ -232,6 +286,14 @@
       border-radius: var(--radius);
       padding: 24px;
       box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .info-card.visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     .info-title {
@@ -245,14 +307,12 @@
     .info-row {
       display: flex;
       align-items: flex-start;
-      gap: 12px;
-      padding: 10px 0;
+      gap: 14px;
+      padding: 12px 0;
       border-bottom: 1px solid var(--border-light);
     }
 
-    .info-row:last-child {
-      border-bottom: none;
-    }
+    .info-row:last-child { border-bottom: none; }
 
     .info-icon {
       width: 20px;
@@ -285,7 +345,7 @@
     /* ── Footer ── */
     .footer {
       text-align: center;
-      padding: 32px 24px 48px;
+      padding: 40px 24px 56px;
       max-width: 568px;
       margin: 0 auto;
     }
@@ -303,81 +363,60 @@
       opacity: 0.7;
     }
 
-    /* ── Animations ── */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .menu-item {
-      animation: fadeUp 0.4s ease both;
-    }
-
-    .menu-item:nth-child(1) { animation-delay: 0.05s; }
-    .menu-item:nth-child(2) { animation-delay: 0.1s; }
-    .menu-item:nth-child(3) { animation-delay: 0.15s; }
-    .menu-item:nth-child(4) { animation-delay: 0.2s; }
-    .menu-item:nth-child(5) { animation-delay: 0.25s; }
-    .menu-item:nth-child(6) { animation-delay: 0.3s; }
-
     /* ── Responsive ── */
     @media (min-width: 480px) {
-      .header { padding: 56px 32px 40px; }
-      .header-logo { font-size: 32px; }
-      .menu { padding: 8px 24px 120px; }
+      .header { padding: 64px 32px 48px; }
+      .menu { padding: 4px 24px 100px; }
       .info-card { margin-left: 24px; margin-right: 24px; }
     }
 
     @media (min-width: 768px) {
-      .menu { padding: 8px 32px 120px; }
+      .menu { padding: 4px 32px 100px; }
       .info-card { margin-left: 32px; margin-right: 32px; }
     }
 
-    /* ── Dark mode support ── */
+    /* ── Dark mode ── */
     @media (prefers-color-scheme: dark) {
       :root {
         --bg: #12100F;
         --bg-card: #1A1816;
-        --bg-nav: rgba(18, 16, 15, 0.92);
+        --bg-nav: rgba(18, 16, 15, 0.88);
         --text-primary: #F0EBE7;
         --text-secondary: #A89B94;
         --text-muted: #6B5E57;
         --accent: #D4739A;
-        --accent-light: rgba(212, 115, 154, 0.1);
+        --accent-light: rgba(212, 115, 154, 0.08);
         --border: #2A2522;
         --border-light: #1E1B19;
         --gold: #D4B87A;
         --shadow: 0 1px 3px rgba(0,0,0,0.2), 0 4px 12px rgba(0,0,0,0.3);
+        --fruit-lemon: rgba(245, 230, 163, 0.3);
+        --fruit-mango: rgba(245, 200, 122, 0.3);
+        --fruit-peach: rgba(245, 160, 160, 0.3);
+        --fruit-orange: rgba(245, 184, 122, 0.3);
       }
-      .header {
-        background: linear-gradient(180deg, #1A1816 0%, var(--bg) 100%);
-      }
+      .header { background: linear-gradient(180deg, #1A1816 0%, var(--bg) 100%); }
     }
   </style>
 </head>
 <body>
 
-  <!-- Header -->
   <header class="header">
     <div class="header-logo">Luna <span>Patisserie</span>&Bakery</div>
     <div class="header-sub">Bayraklı, İzmir</div>
-    <div class="header-divider"></div>
   </header>
 
-  <!-- Category Navigation -->
   <nav class="cat-nav" aria-label="Menü kategorileri">
     <div class="cat-nav-inner">
-      <button class="cat-btn active" data-target="meyve-pastalari" aria-current="true">Meyve Pastaları</button>
+      <button class="cat-btn active" data-target="meyve-pastalari">Meyve Pastaları</button>
       <button class="cat-btn" data-target="diger-tatlilar">Diğer Tatlılar</button>
       <button class="cat-btn" data-target="kruvasan">Kruvasan</button>
       <button class="cat-btn" data-target="kahveler">Sıcak Kahveler</button>
     </div>
   </nav>
 
-  <!-- Menu Content -->
   <main class="menu">
 
-    <!-- Special Meyve Pastaları -->
     <section class="menu-section" id="meyve-pastalari">
       <div class="section-header">
         <h2 class="section-title">Special Meyve Pastaları</h2>
@@ -421,7 +460,6 @@
       </div>
     </section>
 
-    <!-- Diğer Tatlılar -->
     <section class="menu-section" id="diger-tatlilar">
       <div class="section-header">
         <h2 class="section-title">Diğer Tatlılar</h2>
@@ -450,7 +488,6 @@
       </div>
     </section>
 
-    <!-- Kruvasan -->
     <section class="menu-section" id="kruvasan">
       <div class="section-header">
         <h2 class="section-title">Kruvasan</h2>
@@ -490,7 +527,6 @@
       </div>
     </section>
 
-    <!-- Sıcak Kahveler -->
     <section class="menu-section" id="kahveler">
       <div class="section-header">
         <h2 class="section-title">Sıcak Kahveler</h2>
@@ -535,8 +571,7 @@
 
   </main>
 
-  <!-- Info Card -->
-  <div class="info-card">
+  <div class="info-card" id="info-card">
     <div class="info-title">Bilgiler</div>
 
     <div class="info-row">
@@ -572,41 +607,76 @@
     </div>
   </div>
 
-  <!-- Footer -->
   <footer class="footer">
     <div class="footer-brand">Luna Patisserie&Bakery</div>
     <div class="footer-note">Meyve formunda tasarım pastalar</div>
   </footer>
 
   <script>
-    // Category nav active state + scroll
     (function() {
       var btns = document.querySelectorAll('.cat-btn');
       var sections = document.querySelectorAll('.menu-section');
+      var items = document.querySelectorAll('.menu-item');
+      var infoCard = document.getElementById('info-card');
 
+      // Category nav click → smooth scroll
       btns.forEach(function(btn) {
         btn.addEventListener('click', function(e) {
           e.preventDefault();
           var target = document.getElementById(this.dataset.target);
-          if (target) {
-            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
       });
 
-      // Update active button on scroll
-      var observer = new IntersectionObserver(function(entries) {
+      // IntersectionObserver for sections (active nav + accent bar)
+      var sectionObserver = new IntersectionObserver(function(entries) {
         entries.forEach(function(entry) {
           if (entry.isIntersecting) {
             var id = entry.target.id;
             btns.forEach(function(btn) {
               btn.classList.toggle('active', btn.dataset.target === id);
             });
+            entry.target.classList.add('visible');
           }
         });
-      }, { rootMargin: '-80px 0px -60% 0px', threshold: 0 });
+      }, { rootMargin: '-80px 0px -50% 0px', threshold: 0 });
 
-      sections.forEach(function(s) { observer.observe(s); });
+      sections.forEach(function(s) { sectionObserver.observe(s); });
+
+      // Staggered item reveal
+      var itemObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            // Find sibling items in same section for stagger
+            var section = entry.target.closest('.menu-section');
+            var siblings = section.querySelectorAll('.menu-item');
+            siblings.forEach(function(item, i) {
+              setTimeout(function() {
+                item.classList.add('visible');
+              }, i * 60);
+            });
+            itemObserver.unobserve(entry.target);
+          }
+        });
+      }, { rootMargin: '0px 0px -20% 0px', threshold: 0.1 });
+
+      // Observe first item of each section
+      sections.forEach(function(s) {
+        var first = s.querySelector('.menu-item');
+        if (first) itemObserver.observe(first);
+      });
+
+      // Info card reveal
+      var cardObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            cardObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.2 });
+
+      if (infoCard) cardObserver.observe(infoCard);
     })();
   </script>
 
